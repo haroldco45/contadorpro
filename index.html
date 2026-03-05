@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Contables Profesionales - Colombia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    
+    <style>
+        :root {
+            /* --- COLORES PARA CONTABILIDAD --- */
+            --color-primario: #2c3e50; /* Gris azulado profesional */
+            --color-acento: #27ae60;   /* Verde éxito/financiero */
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; color: #333; }
+        .navbar { background-color: var(--color-primario) !important; }
+        .hero-contable { 
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), 
+            url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=1200') center/cover; 
+            color: white; padding: 70px 0; text-align: center; 
+        }
+        .card-servicio { 
+            border: none; border-bottom: 4px solid transparent; 
+            transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+        }
+        .card-servicio:hover { border-bottom: 4px solid var(--color-acento); transform: translateY(-5px); }
+        .btn-whatsapp { background-color: #25d366; color: white; font-weight: bold; border-radius: 8px; }
+        .btn-whatsapp:hover { background-color: #128c7e; color: white; }
+        .badge-dian { background-color: #e67e22; color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="material-icons me-2">account_balance</i>
+                <span id="nav-nombre">CONSULTORÍA CONTABLE</span>
+            </a>
+            <div class="ms-auto">
+                <span class="badge-dian">Calendario Tributario 2026 🗓️</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-contable">
+        <div class="container">
+            <h1 class="display-5 fw-bold mb-3" id="hero-nombre">SOLUCIONES CONTABLES Y TRIBUTARIAS</h1>
+            <p class="lead mb-4">Gestión financiera estratégica para personas naturales y empresas en Colombia.</p>
+            <a href="#contacto" class="btn btn-success btn-lg px-5">Solicitar Asesoría</a>
+        </div>
+    </header>
+
+    <section class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Nuestros Servicios</h2>
+            <p class="text-muted">Cumplimiento legal y optimización de sus impuestos.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card card-servicio p-4 h-100 text-center">
+                    <i class="material-icons text-success mb-3" style="font-size: 40px;">description</i>
+                    <h6>Declaración de Renta</h6>
+                    <p class="small text-muted">Personas naturales y jurídicas. Optimización de deducciones.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-servicio p-4 h-100 text-center">
+                    <i class="material-icons text-success mb-3" style="font-size: 40px;">receipt_long</i>
+                    <h6>Nómina Electrónica</h6>
+                    <p class="small text-muted">Implementación y gestión de nómina bajo estándares UGPP.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-servicio p-4 h-100 text-center">
+                    <i class="material-icons text-success mb-3" style="font-size: 40px;">assessment</i>
+                    <h6>Estados Financieros</h6>
+                    <p class="small text-muted">Certificación de balances para créditos bancarios y licitaciones.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-servicio p-4 h-100 text-center">
+                    <i class="material-icons text-success mb-3" style="font-size: 40px;">security</i>
+                    <h6>Revisoría Fiscal</h6>
+                    <p class="small text-muted">Auditoría integral para asegurar la transparencia de su negocio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="bg-white p-5 rounded-4 shadow-sm">
+                        <h3 class="text-center fw-bold mb-4">Consulta Gratuita</h3>
+                        <form id="contableForm">
+                            <div class="mb-3">
+                                <label class="form-label">Nombre o Razón Social</label>
+                                <input type="text" id="nombre" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">¿Qué necesita?</label>
+                                <select id="tramite" class="form-select">
+                                    <option value="Declaración de Renta">Declaración de Renta</option>
+                                    <option value="Contabilidad Mensual">Contabilidad Mensual</option>
+                                    <option value="Creación de Empresa">Creación de Empresa (S.A.S)</option>
+                                    <option value="Respuesta a Requerimiento DIAN">Requerimiento DIAN</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Su mensaje</label>
+                                <textarea id="mensaje" class="form-control" rows="3" placeholder="Ej: Soy persona natural y superé topes de ingresos..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-whatsapp w-100 py-3">
+                                ENVIAR CONSULTA AL CONTADOR
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4">
+        <p><strong id="footer-nombre">ESTUDIO CONTABLE</strong><br>
+        Caucasia, Antioquia | Colombia</p>
+    </footer>
+
+    <script>
+        const DATA = {
+            nombreContador: "ASESORÍA CONTABLE INTEGRAL", // CAMBIAR AQUÍ
+            whatsapp: "573117700431" // El número que me diste
+        };
+
+        // Rellenar datos
+        document.getElementById('nav-nombre').innerText = DATA.nombreContador;
+        document.getElementById('hero-nombre').innerText = DATA.nombreContador;
+        document.getElementById('footer-nombre').innerText = DATA.nombreContador;
+
+        // Enviar a WhatsApp
+        document.getElementById('contableForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const n = document.getElementById('nombre').value;
+            const t = document.getElementById('tramite').value;
+            const m = document.getElementById('mensaje').value;
+
+            const texto = `*SOLICITUD DE ASESORÍA CONTABLE*%0A` +
+                          `--------------------------------%0A` +
+                          `*Interesado:* ${n}%0A` +
+                          `*Servicio:* ${t}%0A` +
+                          `*Detalles:* ${m}%0A` +
+                          `--------------------------------%0A` +
+                          `_Enviado desde el portal contable_`;
+
+            window.open(`https://wa.me/${DATA.whatsapp}?text=${texto}`, '_blank');
+        });
+    </script>
+</body>
+</html>
